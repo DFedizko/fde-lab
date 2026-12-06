@@ -1,0 +1,16 @@
+[project]
+name = "p01-llm-fundamentals"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DFedizko", email = "fedizkopedro@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "tiktoken>=0.14.0",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
