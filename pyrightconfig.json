@@ -1,0 +1,13 @@
+{
+  "pythonVersion": "3.15",
+  "executionEnvironments": [
+    {
+      "root": "p01-llm-fundamentals",
+      "extraPaths": ["p01-llm-fundamentals/.venv/Lib/site-packages"]
+    },
+    {
+      "root": "p02-your-next-project",
+      "extraPaths": ["p02-your-next-project/.venv/Lib/site-packages"]
+    }
+  ]
+}
