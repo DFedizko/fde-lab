@@ -1,17 +1,12 @@
 import os
-from typing import Literal, TypedDict
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from openai.types.chat.chat_completion_message_param import ChatCompletionMessageParam
 
-load_dotenv()  # pyright: ignore[reportUnusedCallResult]
+_ = load_dotenv()
 
-type Role = Literal["system", "user", "assistant"]
-class Message(TypedDict):
-	role: Role
-	content: str | None
-
-messages: list[Message] = [
+messages: list[ChatCompletionMessageParam] = [
 	{ "role": "system", "content": "You are a English teacher" }
 ]
 
@@ -32,7 +27,7 @@ while True:
 
 	print("\nllm thinking...\n")
 	
-	response = client.chat.completions.create(model="~recursive/flint-latest:free", messages=messages)  # pyright: ignore[reportArgumentType]
+	response = client.chat.completions.create(model="~recursive/flint-latest:free", messages=messages)
 	reply = response.choices[0].message.content
 	messages.append({ "role": "assistant", "content": reply })
 
