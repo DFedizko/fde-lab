@@ -8,8 +8,8 @@ from utils.mail_ask import mail_ask
 
 
 class EmailClassification(BaseModel):
-    label: Literal["claim", "issue", "question", "help", "not_support", "needs_review"]
     reasoning: str
+    label: Literal["claim", "issue", "question", "help", "not_support", "needs_review"]
     confidence: float = Field(ge=0, le=1, description="How sure you are, from 0 to 1")
 
 
@@ -25,8 +25,7 @@ for mail in mails:
             },
         },
     )
-    parsed_reply = EmailClassification.model_validate_json(
-        raw_reply if raw_reply else ""
-    )
+    if raw_reply is None: raise RuntimeError("The agent was unable to answer")
+    parsed_reply = EmailClassification.model_validate_json(raw_reply)
     print(parsed_reply.confidence)
     print(parsed_reply.model_dump_json(indent=2))
