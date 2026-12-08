@@ -5,12 +5,12 @@ from openai import Omit, OpenAI, omit
 
 from data.mails import mails
 from prompts.mail_prompts import (
-    explicit_rules,
-    few_shot,
-    label_definitions,
-    one_liner,
-    tags_around_data,
-    think_first,
+    EXPLICIT_RULES,
+    FEW_SHOT,
+    LABEL_DEFINITIONS,
+    ONE_LINER,
+    TAGS_AROUND_DATA,
+    THINK_FIRST,
 )
 
 _ = load_dotenv()
@@ -26,34 +26,35 @@ client = OpenAI(
 
 
 def ask(
-    prompt: str, temperature: float = 0, max_tokens: int | Omit | None = omit
+    prompt: str, mail: str, temperature: float = 0, max_tokens: int | Omit | None = omit
 ) -> str | None:
     response = client.chat.completions.create(
         model=MODEL,
-        messages=[{"role": "system", "content": prompt}],
+        messages=[
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": f"<email>\n{mail}\n</email>"},
+        ],
         temperature=temperature,
         max_tokens=max_tokens,
     )
     return response.choices[0].message.content
 
 
-for i in range(len(mails)):
-    mail = mails[i]
-
+for mail in mails:
     print("\nOne liner\n")
-    print(ask(prompt=one_liner(mail)))
+    print(ask(prompt=ONE_LINER, mail=mail))
 
     print("\nExplicit rules\n")
-    print(ask(prompt=explicit_rules(mail)))
+    print(ask(prompt=EXPLICIT_RULES, mail=mail))
 
     print("\nTags around the data\n")
-    print(ask(prompt=tags_around_data(mail)))
+    print(ask(prompt=TAGS_AROUND_DATA, mail=mail))
 
     print("\nLabel definitions\n")
-    print(ask(prompt=label_definitions(mail)))
+    print(ask(prompt=LABEL_DEFINITIONS, mail=mail))
 
     print("\nFew shot examples\n")
-    print(ask(prompt=few_shot(mail)))
+    print(ask(prompt=FEW_SHOT, mail=mail))
 
     print("\nThink first\n")
-    print(ask(prompt=think_first(mail)))
+    print(ask(prompt=THINK_FIRST, mail=mail))
