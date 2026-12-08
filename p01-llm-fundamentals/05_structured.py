@@ -10,7 +10,7 @@ from utils.mail_ask import mail_ask
 class EmailClassification(BaseModel):
     reasoning: str
     label: Literal["claim", "issue", "question", "help", "not_support", "needs_review"]
-    confidence: float = Field(ge=0, le=0.5, description="How sure you are, from 0 to 1")
+    confidence: float = Field(ge=0, le=1, description="How sure you are, from 0 to 1")
 
 def classify(mail: str) -> EmailClassification:
 	prompt = STRUCTURED_LABEL_DEFINITIONS
