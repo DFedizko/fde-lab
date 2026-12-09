@@ -1,0 +1,17 @@
+[project]
+name = "p02-agents"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DFedizko", email = "fedizkopedro@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "dotenv>=0.9.9",
+    "openai>=3.66.0",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
